@@ -4,13 +4,9 @@
  * }
  */
 
-import { Button, Card, Col, Divider, Row, Space, Tag, Typography } from 'antd';
-
 import AppLogo from '@/components/AppLogo';
 import { globalConfig } from '@/config';
 import { getIsLogin } from '@/stores/modules';
-
-const { Title, Text, Paragraph } = Typography;
 
 const techStacks = [
   { name: 'React', version: '19', color: '#61dafb' },
@@ -79,58 +75,61 @@ const WelcomePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        <header className="text-center mb-12">
-          <div className="flex justify-center items-center gap-4 mb-6">
-            <AppLogo className="w-16 h-16" />
-            <Title level={1} className="!mb-0 !text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+    <div className="min-h-screen from-blue-50 via-white to-purple-50 bg-gradient-to-br dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+      <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8 sm:px-6">
+        <header className="mb-12 text-center">
+          <div className="mb-6 flex items-center justify-center gap-4">
+            <AppLogo className="h-16 w-16" />
+            <ATypography.Title
+              level={1}
+              className="from-blue-600 to-purple-600 bg-gradient-to-r bg-clip-text text-transparent font-bold !mb-0 !text-4xl"
+            >
               ChikoAdmin
-            </Title>
+            </ATypography.Title>
           </div>
-          <Text className="text-lg text-gray-600 dark:text-gray-300">
+          <ATypography.Text className="text-lg text-gray-600 dark:text-gray-300">
             一个基于 React 19、Vite、TypeScript、Ant Design 和 UnoCSS 的清新优雅的中后台模版
-          </Text>
+          </ATypography.Text>
         </header>
 
-        <div className="flex justify-center gap-4 mb-12">
-          <Button
+        <div className="mb-12 flex justify-center gap-4">
+          <AButton
             type="primary"
             size="large"
             onClick={handleEnter}
-            className="h-12 px-8 text-base font-medium rounded-full"
+            className="h-12 rounded-full px-8 text-base font-medium"
           >
             {isLogin ? '进入后台管理' : '立即登录体验'}
-          </Button>
-          <Button
+          </AButton>
+          <AButton
             size="large"
             onClick={handleViewDocs}
-            className="h-12 px-8 text-base font-medium rounded-full"
+            className="h-12 rounded-full px-8 text-base font-medium"
           >
             查看文档
-          </Button>
+          </AButton>
         </div>
 
-        <Card className="mb-8 shadow-lg" bordered={false}>
-          <Title level={3} className="!mb-4">
+        <ACard className="mb-8 shadow-lg" bordered={false}>
+          <ATypography.Title level={3} className="!mb-4">
             项目简介
-          </Title>
-          <Paragraph className="text-base leading-relaxed text-gray-700 dark:text-gray-300">
+          </ATypography.Title>
+          <ATypography.Paragraph className="text-base text-gray-700 leading-relaxed dark:text-gray-300">
             ChikoAdmin 是一个现代化的中后台管理系统模板，采用最新的技术栈和最佳实践构建。项目使用 Monorepo 架构，
             提供了完整的开发工具链和丰富的功能组件。采用 MSW (Mock Service Worker) 提供强大的 Mock 数据方案，
             让前端开发不再依赖后端接口。
-          </Paragraph>
-        </Card>
+          </ATypography.Paragraph>
+        </ACard>
 
-        <Card className="mb-8 shadow-lg" bordered={false}>
-          <Title level={3} className="!mb-6">
+        <ACard className="mb-8 shadow-lg" bordered={false}>
+          <ATypography.Title level={3} className="!mb-6">
             技术栈
-          </Title>
-          <Space wrap size={[16, 16]} className="w-full justify-center">
+          </ATypography.Title>
+          <ASpace wrap size={[16, 16]} className="w-full justify-center">
             {techStacks.map(tech => (
-              <Tag
+              <ATag
                 key={tech.name}
-                className="!text-base !px-4 !py-2 !rounded-full"
+                className="!rounded-full !px-4 !py-2 !text-base"
                 style={{
                   backgroundColor: `${tech.color}15`,
                   borderColor: tech.color,
@@ -139,92 +138,92 @@ const WelcomePage = () => {
               >
                 <span className="font-semibold">{tech.name}</span>
                 <span className="ml-2 opacity-70">{tech.version}</span>
-              </Tag>
+              </ATag>
             ))}
-          </Space>
-        </Card>
+          </ASpace>
+        </ACard>
 
-        <Card className="mb-8 shadow-lg" bordered={false}>
-          <Title level={3} className="!mb-6">
+        <ACard className="mb-8 shadow-lg" bordered={false}>
+          <ATypography.Title level={3} className="!mb-6">
             主要特性
-          </Title>
-          <Row gutter={[24, 24]}>
+          </ATypography.Title>
+          <ARow gutter={[24, 24]}>
             {features.map((feature, index) => (
-              <Col xs={24} sm={12} md={8} key={index}>
-                <Card
+              <ACol xs={24} sm={12} md={8} key={index}>
+                <ACard
                   size="small"
-                  className="h-full hover:shadow-md transition-shadow"
+                  className="h-full transition-shadow hover:shadow-md"
                   bordered={false}
                   style={{ backgroundColor: 'rgba(255, 255, 255, 0.6)' }}
                 >
-                  <Title level={5} className="!mb-2">
+                  <ATypography.Title level={5} className="!mb-2">
                     {feature.title}
-                  </Title>
-                  <Text className="text-sm text-gray-600 dark:text-gray-400">
+                  </ATypography.Title>
+                  <ATypography.Text className="text-sm text-gray-600 dark:text-gray-400">
                     {feature.description}
-                  </Text>
-                </Card>
-              </Col>
+                  </ATypography.Text>
+                </ACard>
+              </ACol>
             ))}
-          </Row>
-        </Card>
+          </ARow>
+        </ACard>
 
-        <Card className="mb-8 shadow-lg" bordered={false}>
-          <Title level={3} className="!mb-6">
+        <ACard className="mb-8 shadow-lg" bordered={false}>
+          <ATypography.Title level={3} className="!mb-6">
             环境要求
-          </Title>
-          <Row gutter={[24, 24]}>
-            <Col xs={24} sm={12}>
-              <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <div className="w-12 h-12 flex items-center justify-center bg-green-100 dark:bg-green-900 rounded-full">
+          </ATypography.Title>
+          <ARow gutter={[24, 24]}>
+            <ACol xs={24} sm={12}>
+              <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-4 dark:bg-gray-700">
+                <div className="h-12 w-12 flex items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
                   <span className="text-2xl">📦</span>
                 </div>
                 <div>
-                  <Text strong className="text-lg block">
+                  <ATypography.Text strong className="block text-lg">
                     Node.js
-                  </Text>
-                  <Text type="secondary">>= 18.0.0</Text>
+                  </ATypography.Text>
+                  <ATypography.Text type="secondary">{'>= 18.0.0'}</ATypography.Text>
                 </div>
               </div>
-            </Col>
-            <Col xs={24} sm={12}>
-              <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <div className="w-12 h-12 flex items-center justify-center bg-orange-100 dark:bg-orange-900 rounded-full">
+            </ACol>
+            <ACol xs={24} sm={12}>
+              <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-4 dark:bg-gray-700">
+                <div className="h-12 w-12 flex items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900">
                   <span className="text-2xl">🚀</span>
                 </div>
                 <div>
-                  <Text strong className="text-lg block">
+                  <ATypography.Text strong className="block text-lg">
                     pnpm
-                  </Text>
-                  <Text type="secondary">>= 8.0.0</Text>
+                  </ATypography.Text>
+                  <ATypography.Text type="secondary">{'>= 8.0.0'}</ATypography.Text>
                 </div>
               </div>
-            </Col>
-          </Row>
-        </Card>
+            </ACol>
+          </ARow>
+        </ACard>
 
-        <Divider />
+        <ADivider />
 
         <footer className="text-center text-gray-500 dark:text-gray-400">
-          <Paragraph>
-            <Text>
-              如果 <Text strong>ChikoAdmin</Text> 对您有帮助，请给我一个 ⭐️ 支持！
-            </Text>
-          </Paragraph>
-          <Space size="middle">
-            <Button type="link" onClick={() => window.open('https://github.com/chen-ziwen/chiko-admin', '_blank')}>
+          <ATypography.Paragraph>
+            <ATypography.Text>
+              如果 <ATypography.Text strong>ChikoAdmin</ATypography.Text> 对您有帮助，请给我一个 ⭐️ 支持！
+            </ATypography.Text>
+          </ATypography.Paragraph>
+          <ASpace size="middle">
+            <AButton type="link" onClick={() => window.open('https://github.com/chen-ziwen/chiko-admin', '_blank')}>
               GitHub
-            </Button>
-            <Button type="link" onClick={() => window.open('https://admin.chiko.store', '_blank')}>
+            </AButton>
+            <AButton type="link" onClick={() => window.open('https://admin.chiko.store', '_blank')}>
               在线预览
-            </Button>
-            <Button type="link" onClick={() => window.open('https://admin-docs.chiko.store', '_blank')}>
+            </AButton>
+            <AButton type="link" onClick={() => window.open('https://admin-docs.chiko.store', '_blank')}>
               文档地址
-            </Button>
-          </Space>
-          <Paragraph className="mt-4 text-sm">
-            <Text type="secondary">基于 MIT 许可证开源</Text>
-          </Paragraph>
+            </AButton>
+          </ASpace>
+          <ATypography.Paragraph className="mt-4 text-sm">
+            <ATypography.Text type="secondary">基于 MIT 许可证开源</ATypography.Text>
+          </ATypography.Paragraph>
         </footer>
       </div>
     </div>
