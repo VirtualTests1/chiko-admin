@@ -28,6 +28,8 @@ const UserAvatar = memo(() => {
   function onClick({ key }: { key: string }) {
     if (key === '1') {
       logout();
+    } else if (key === '2') {
+      navigate('/');
     } else {
       navigate('/user-center');
     }
@@ -47,6 +49,18 @@ const UserAvatar = memo(() => {
             icon="mingcute:user-1-line"
           />
           {t('common.userCenter')}
+        </div>
+      )
+    },
+    {
+      key: '2',
+      label: (
+        <div className="flex-center gap-8px">
+          <SvgIcon
+            className="text-icon"
+            icon="mingcute:home-1-line"
+          />
+          返回首页
         </div>
       )
     },
